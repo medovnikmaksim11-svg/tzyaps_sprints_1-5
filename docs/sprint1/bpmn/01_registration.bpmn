@@ -303,9 +303,9 @@
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="V_E2_di" bpmnElement="V_E2">
-        <dc:Bounds x="1102" y="207" width="36" height="36" />
+        <dc:Bounds x="1127" y="207" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1065" y="155" width="110" height="40" />
+          <dc:Bounds x="1090" y="155" width="110" height="40" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="V_T3_di" bpmnElement="V_T3">
@@ -379,10 +379,10 @@
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_V_G1_V_E2_di" bpmnElement="Flow_V_G1_V_E2">
         <di:waypoint x="685" y="225" />
-        <di:waypoint x="1102" y="225" />
+        <di:waypoint x="1127" y="225" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_V_E2_V_T3_di" bpmnElement="Flow_V_E2_V_T3">
-        <di:waypoint x="1138" y="225" />
+        <di:waypoint x="1163" y="225" />
         <di:waypoint x="1180" y="225" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_V_T3_V_T4_di" bpmnElement="Flow_V_T3_V_T4">
@@ -441,7 +441,7 @@
         <dc:Bounds x="915" y="480" width="130" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="S_T8_di" bpmnElement="S_T8">
-        <dc:Bounds x="1055" y="480" width="130" height="80" />
+        <dc:Bounds x="1080" y="480" width="130" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="S_T9_di" bpmnElement="S_T9">
         <dc:Bounds x="1475" y="480" width="130" height="80" />
@@ -575,13 +575,11 @@
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_S_T7_S_T8_di" bpmnElement="Flow_S_T7_S_T8">
-        <di:waypoint x="980" y="480" />
-        <di:waypoint x="980" y="440" />
-        <di:waypoint x="1120" y="440" />
-        <di:waypoint x="1120" y="480" />
+        <di:waypoint x="1045" y="520" />
+        <di:waypoint x="1080" y="520" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_S_T8_S_IE_di" bpmnElement="Flow_S_T8_S_IE">
-        <di:waypoint x="1185" y="520" />
+        <di:waypoint x="1210" y="520" />
         <di:waypoint x="1294" y="520" />
         <di:waypoint x="1294" y="500" />
         <di:waypoint x="1402" y="500" />
@@ -700,10 +698,10 @@
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Msg_S_T8_V_E2_di" bpmnElement="Msg_S_T8_V_E2">
-        <di:waypoint x="1120" y="480" />
-        <di:waypoint x="1120" y="243" />
+        <di:waypoint x="1145" y="480" />
+        <di:waypoint x="1145" y="243" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1125" y="356" width="100" height="14" />
+          <dc:Bounds x="1150" y="356" width="100" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Msg_V_T4_S_IE_di" bpmnElement="Msg_V_T4_S_IE">
