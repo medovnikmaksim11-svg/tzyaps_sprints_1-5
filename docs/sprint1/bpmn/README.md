@@ -5,6 +5,7 @@
 "Інструмент:" bpmn.io (бібліотека bpmn-js 17), нотація BPMN 2.0. Вихідні файли — стандартний BPMN 2.0 XML з діаграмною інформацією (BPMN DI).
 
 | Файл | Процес | Експорт |
+|---|---|---|
 | `01_registration.bpmn` | 1. Реєстрація і вхід | `01_registration.png`, `01_registration.pdf` |
 | `02_voting.bpmn` | 2. Голосування за модель | `02_voting.png`, `02_voting.pdf` |
 
