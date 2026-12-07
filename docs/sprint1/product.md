@@ -122,6 +122,6 @@
 
 - Каталог продуктів, розділ 7 «Продукт 5 «АвтоРейт»» (легенда).
 - SRS «АвтоРейт» 1.0 (для аудиту) — використано лише для приміток до тестування; аудит — у спринті 2.
--- Demo: https://buggy.justtestit.org 
--- Моделі: `bpmn/01_registration.bpmn` (+ `.png`, `.pdf`), `bpmn/02_voting.bpmn` (+ `.png`, `.pdf`).
--- Протокол рецензування: `bpmn/review.md`.
+- Demo: https://buggy.justtestit.org 
+- Моделі: `bpmn/01_registration.bpmn` (+ `.png`, `.pdf`), `bpmn/02_voting.bpmn` (+ `.png`, `.pdf`).
+- Протокол рецензування: `bpmn/review.md`.
