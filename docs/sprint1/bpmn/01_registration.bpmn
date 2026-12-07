@@ -1,0 +1,746 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Defs_01_registration" targetNamespace="http://autorate.example/bpmn" exporter="bpmn-js (https://demo.bpmn.io)" exporterVersion="18.33.1">
+  <bpmn:collaboration id="Collab_01_registration">
+    <bpmn:participant id="P_V" name="Відвідувач" processRef="Proc_P_V" />
+    <bpmn:participant id="P_S" name="АвтоРейт" processRef="Proc_P_S" />
+    <bpmn:messageFlow id="Msg_V_T2_S_S" name="Дані реєстрації" sourceRef="V_T2" targetRef="S_S" />
+    <bpmn:messageFlow id="Msg_S_T6_V_E1" name="Помилка валідації" sourceRef="S_T6" targetRef="V_E1" />
+    <bpmn:messageFlow id="Msg_S_T8_V_E2" name="Підтвердження" sourceRef="S_T8" targetRef="V_E2" />
+    <bpmn:messageFlow id="Msg_V_T4_S_IE" name="Логін і пароль" sourceRef="V_T4" targetRef="S_IE" />
+    <bpmn:messageFlow id="Msg_S_T10_V_E3" name="Привітання" sourceRef="S_T10" targetRef="V_E3" />
+    <bpmn:messageFlow id="Msg_S_T12_V_E4" name="Помилка входу" sourceRef="S_T12" targetRef="V_E4" />
+    <bpmn:messageFlow id="Msg_S_T13_V_E5" name="Блокування" sourceRef="S_T13" targetRef="V_E5" />
+    <bpmn:textAnnotation id="A1">
+      <bpmn:text>Кнопка «Register» неактивна, доки форму не заповнено (GUI-20)</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="A2">
+      <bpmn:text>Заповненість полів, збіг паролів, складність пароля, унікальність логіна (F-30)</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="As_A2" associationDirection="None" sourceRef="S_SP" targetRef="A2" />
+    <bpmn:textAnnotation id="A3">
+      <bpmn:text>Ліміт спроб і тривалість блокування в SRS не задано — питання до аудиту (S-10)</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="As_A3" associationDirection="None" sourceRef="S_IE2" targetRef="A3" />
+    <bpmn:association id="As_A1" associationDirection="None" sourceRef="V_T1" targetRef="A1" />
+  </bpmn:collaboration>
+  <bpmn:process id="Proc_P_V" isExecutable="false">
+    <bpmn:startEvent id="V_S" name="Натиснуто&#10;«Register»">
+      <bpmn:outgoing>Flow_V_S_V_T1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="V_T1" name="Заповнити поля форми реєстрації">
+      <bpmn:incoming>Flow_V_S_V_T1</bpmn:incoming>
+      <bpmn:outgoing>Flow_V_T1_V_T2</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DA_V_T1_V_DO">
+        <bpmn:targetRef>V_DO</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+      <bpmn:standardLoopCharacteristics />
+    </bpmn:task>
+    <bpmn:dataObjectReference id="V_DO" name="Форма реєстрації" dataObjectRef="DO_V_DO" />
+    <bpmn:dataObject id="DO_V_DO" />
+    <bpmn:sendTask id="V_T2" name="Надіслати форму реєстрації">
+      <bpmn:incoming>Flow_V_T1_V_T2</bpmn:incoming>
+      <bpmn:outgoing>Flow_V_T2_V_G1</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:eventBasedGateway id="V_G1" name="Відповідь системи?">
+      <bpmn:incoming>Flow_V_T2_V_G1</bpmn:incoming>
+      <bpmn:outgoing>Flow_V_G1_V_E1</bpmn:outgoing>
+      <bpmn:outgoing>Flow_V_G1_V_E2</bpmn:outgoing>
+    </bpmn:eventBasedGateway>
+    <bpmn:intermediateCatchEvent id="V_E1" name="Отримано помилку валідації">
+      <bpmn:incoming>Flow_V_G1_V_E1</bpmn:incoming>
+      <bpmn:outgoing>Flow_V_E1_V_End1</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MED_V_E1" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:endEvent id="V_End1" name="Реєстрацію відхилено">
+      <bpmn:incoming>Flow_V_E1_V_End1</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:intermediateCatchEvent id="V_E2" name="Отримано підтвердження реєстрації">
+      <bpmn:incoming>Flow_V_G1_V_E2</bpmn:incoming>
+      <bpmn:outgoing>Flow_V_E2_V_T3</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MED_V_E2" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:task id="V_T3" name="Ввести логін і пароль у верхній панелі">
+      <bpmn:incoming>Flow_V_E2_V_T3</bpmn:incoming>
+      <bpmn:outgoing>Flow_V_T3_V_T4</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sendTask id="V_T4" name="Натиснути «Login»">
+      <bpmn:incoming>Flow_V_T3_V_T4</bpmn:incoming>
+      <bpmn:outgoing>Flow_V_T4_V_G2</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:eventBasedGateway id="V_G2" name="Результат входу?">
+      <bpmn:incoming>Flow_V_T4_V_G2</bpmn:incoming>
+      <bpmn:outgoing>Flow_V_G2_V_E3</bpmn:outgoing>
+      <bpmn:outgoing>Flow_V_G2_V_E4</bpmn:outgoing>
+      <bpmn:outgoing>Flow_V_G2_V_E5</bpmn:outgoing>
+    </bpmn:eventBasedGateway>
+    <bpmn:intermediateCatchEvent id="V_E3" name="Отримано привітання і посилання «Profile»">
+      <bpmn:incoming>Flow_V_G2_V_E3</bpmn:incoming>
+      <bpmn:outgoing>Flow_V_E3_V_End2</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MED_V_E3" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:endEvent id="V_End2" name="Користувач увійшов">
+      <bpmn:incoming>Flow_V_E3_V_End2</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:intermediateCatchEvent id="V_E4" name="Отримано повідомлення про невірні дані">
+      <bpmn:incoming>Flow_V_G2_V_E4</bpmn:incoming>
+      <bpmn:outgoing>Flow_V_E4_V_End3</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MED_V_E4" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:endEvent id="V_End3" name="Невірні облікові дані">
+      <bpmn:incoming>Flow_V_E4_V_End3</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:intermediateCatchEvent id="V_E5" name="Отримано повідомлення про блокування">
+      <bpmn:incoming>Flow_V_G2_V_E5</bpmn:incoming>
+      <bpmn:outgoing>Flow_V_E5_V_End4</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MED_V_E5" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:endEvent id="V_End4" name="Вхід тимчасово заблоковано">
+      <bpmn:incoming>Flow_V_E5_V_End4</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_V_S_V_T1" name="" sourceRef="V_S" targetRef="V_T1" />
+    <bpmn:sequenceFlow id="Flow_V_T1_V_T2" name="" sourceRef="V_T1" targetRef="V_T2" />
+    <bpmn:sequenceFlow id="Flow_V_T2_V_G1" name="" sourceRef="V_T2" targetRef="V_G1" />
+    <bpmn:sequenceFlow id="Flow_V_G1_V_E1" name="" sourceRef="V_G1" targetRef="V_E1" />
+    <bpmn:sequenceFlow id="Flow_V_G1_V_E2" name="" sourceRef="V_G1" targetRef="V_E2" />
+    <bpmn:sequenceFlow id="Flow_V_E1_V_End1" name="" sourceRef="V_E1" targetRef="V_End1" />
+    <bpmn:sequenceFlow id="Flow_V_E2_V_T3" name="" sourceRef="V_E2" targetRef="V_T3" />
+    <bpmn:sequenceFlow id="Flow_V_T3_V_T4" name="" sourceRef="V_T3" targetRef="V_T4" />
+    <bpmn:sequenceFlow id="Flow_V_T4_V_G2" name="" sourceRef="V_T4" targetRef="V_G2" />
+    <bpmn:sequenceFlow id="Flow_V_G2_V_E3" name="" sourceRef="V_G2" targetRef="V_E3" />
+    <bpmn:sequenceFlow id="Flow_V_G2_V_E4" name="" sourceRef="V_G2" targetRef="V_E4" />
+    <bpmn:sequenceFlow id="Flow_V_G2_V_E5" name="" sourceRef="V_G2" targetRef="V_E5" />
+    <bpmn:sequenceFlow id="Flow_V_E3_V_End2" name="" sourceRef="V_E3" targetRef="V_End2" />
+    <bpmn:sequenceFlow id="Flow_V_E4_V_End3" name="" sourceRef="V_E4" targetRef="V_End3" />
+    <bpmn:sequenceFlow id="Flow_V_E5_V_End4" name="" sourceRef="V_E5" targetRef="V_End4" />
+  </bpmn:process>
+  <bpmn:process id="Proc_P_S" isExecutable="false">
+    <bpmn:laneSet id="LS_P_S">
+      <bpmn:lane id="L_S" name="Система (вебзастосунок)">
+        <bpmn:flowNodeRef>S_S</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>S_T7</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>S_T8</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>S_T9</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>S_T14</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>S_End4</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>S_G3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>S_T6</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>S_End1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>S_IE</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>S_G4</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>S_T10</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>S_End2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>S_T11</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>S_G5</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>S_T12</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>S_End3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>S_T13</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>S_IE2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>S_SP</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="S_S" name="Отримано дані реєстрації">
+      <bpmn:outgoing>Flow_S_S_S_SP</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MED_S_S" />
+    </bpmn:startEvent>
+    <bpmn:dataStoreReference id="S_DS1" name="База користувачів" />
+    <bpmn:task id="S_T7" name="Створити обліковий запис">
+      <bpmn:incoming>Flow_S_G3_S_T7</bpmn:incoming>
+      <bpmn:outgoing>Flow_S_T7_S_T8</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DA_S_T7_S_DO1">
+        <bpmn:targetRef>S_DO1</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:sendTask id="S_T8" name="Надіслати підтвердження реєстрації">
+      <bpmn:incoming>Flow_S_T7_S_T8</bpmn:incoming>
+      <bpmn:outgoing>Flow_S_T8_S_IE</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:task id="S_T9" name="Перевірити облікові дані">
+      <bpmn:incoming>Flow_S_IE_S_T9</bpmn:incoming>
+      <bpmn:outgoing>Flow_S_T9_S_G4</bpmn:outgoing>
+      <bpmn:property id="Prop_S_T9" name="__targetRef_placeholder" />
+      <bpmn:dataInputAssociation id="DA_S_T9_S_DS2">
+        <bpmn:sourceRef>S_DS2</bpmn:sourceRef>
+        <bpmn:targetRef>Prop_S_T9</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+    </bpmn:task>
+    <bpmn:task id="S_T14" name="Зняти блокування облікового запису">
+      <bpmn:incoming>Flow_S_IE2_S_T14</bpmn:incoming>
+      <bpmn:outgoing>Flow_S_T14_S_End4</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="S_End4" name="Блокування знято">
+      <bpmn:incoming>Flow_S_T14_S_End4</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:subProcess id="S_SP" name="Перевірити дані реєстрації">
+      <bpmn:incoming>Flow_S_S_S_SP</bpmn:incoming>
+      <bpmn:outgoing>Flow_S_SP_S_G3</bpmn:outgoing>
+      <bpmn:property id="Prop_S_SP" name="__targetRef_placeholder" />
+      <bpmn:dataInputAssociation id="DA_S_SP_S_DS1">
+        <bpmn:sourceRef>S_DS1</bpmn:sourceRef>
+        <bpmn:targetRef>Prop_S_SP</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+    </bpmn:subProcess>
+    <bpmn:exclusiveGateway id="S_G3" name="Дані коректні?">
+      <bpmn:incoming>Flow_S_SP_S_G3</bpmn:incoming>
+      <bpmn:outgoing>Flow_S_G3_S_T6</bpmn:outgoing>
+      <bpmn:outgoing>Flow_S_G3_S_T7</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sendTask id="S_T6" name="Повідомити про помилку валідації">
+      <bpmn:incoming>Flow_S_G3_S_T6</bpmn:incoming>
+      <bpmn:outgoing>Flow_S_T6_S_End1</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:endEvent id="S_End1" name="Реєстрацію відхилено">
+      <bpmn:incoming>Flow_S_T6_S_End1</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:dataObjectReference id="S_DO1" name="Обліковий запис" dataObjectRef="DO_S_DO1" />
+    <bpmn:dataObject id="DO_S_DO1" />
+    <bpmn:intermediateCatchEvent id="S_IE" name="Отримано облікові дані">
+      <bpmn:incoming>Flow_S_T8_S_IE</bpmn:incoming>
+      <bpmn:outgoing>Flow_S_IE_S_T9</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MED_S_IE" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:dataStoreReference id="S_DS2" name="База користувачів" />
+    <bpmn:exclusiveGateway id="S_G4" name="Облікові дані вірні?">
+      <bpmn:incoming>Flow_S_T9_S_G4</bpmn:incoming>
+      <bpmn:outgoing>Flow_S_G4_S_T10</bpmn:outgoing>
+      <bpmn:outgoing>Flow_S_G4_S_T11</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sendTask id="S_T10" name="Відкрити сеанс і показати привітання">
+      <bpmn:incoming>Flow_S_G4_S_T10</bpmn:incoming>
+      <bpmn:outgoing>Flow_S_T10_S_End2</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:endEvent id="S_End2" name="Користувач увійшов">
+      <bpmn:incoming>Flow_S_T10_S_End2</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="S_T11" name="Зарахувати невдалу спробу входу">
+      <bpmn:incoming>Flow_S_G4_S_T11</bpmn:incoming>
+      <bpmn:outgoing>Flow_S_T11_S_G5</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DA_S_T11_S_DO2">
+        <bpmn:targetRef>S_DO2</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:dataObjectReference id="S_DO2" name="Лічильник невдалих спроб" dataObjectRef="DO_S_DO2" />
+    <bpmn:dataObject id="DO_S_DO2" />
+    <bpmn:exclusiveGateway id="S_G5" name="Ліміт спроб перевищено?">
+      <bpmn:incoming>Flow_S_T11_S_G5</bpmn:incoming>
+      <bpmn:outgoing>Flow_S_G5_S_T12</bpmn:outgoing>
+      <bpmn:outgoing>Flow_S_G5_S_T13</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sendTask id="S_T12" name="Повідомити про невірні облікові дані">
+      <bpmn:incoming>Flow_S_G5_S_T12</bpmn:incoming>
+      <bpmn:outgoing>Flow_S_T12_S_End3</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:endEvent id="S_End3" name="Невірні облікові дані">
+      <bpmn:incoming>Flow_S_T12_S_End3</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sendTask id="S_T13" name="Тимчасово заблокувати вхід і повідомити">
+      <bpmn:incoming>Flow_S_G5_S_T13</bpmn:incoming>
+      <bpmn:outgoing>Flow_S_T13_S_IE2</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:intermediateCatchEvent id="S_IE2" name="Минув час блокування">
+      <bpmn:incoming>Flow_S_T13_S_IE2</bpmn:incoming>
+      <bpmn:outgoing>Flow_S_IE2_S_T14</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="TED_S_IE2" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:sequenceFlow id="Flow_S_S_S_SP" name="" sourceRef="S_S" targetRef="S_SP" />
+    <bpmn:sequenceFlow id="Flow_S_G3_S_T7" name="так" sourceRef="S_G3" targetRef="S_T7" />
+    <bpmn:sequenceFlow id="Flow_S_T7_S_T8" name="" sourceRef="S_T7" targetRef="S_T8" />
+    <bpmn:sequenceFlow id="Flow_S_T8_S_IE" name="" sourceRef="S_T8" targetRef="S_IE" />
+    <bpmn:sequenceFlow id="Flow_S_IE_S_T9" name="" sourceRef="S_IE" targetRef="S_T9" />
+    <bpmn:sequenceFlow id="Flow_S_T9_S_G4" name="" sourceRef="S_T9" targetRef="S_G4" />
+    <bpmn:sequenceFlow id="Flow_S_IE2_S_T14" name="" sourceRef="S_IE2" targetRef="S_T14" />
+    <bpmn:sequenceFlow id="Flow_S_T14_S_End4" name="" sourceRef="S_T14" targetRef="S_End4" />
+    <bpmn:sequenceFlow id="Flow_S_SP_S_G3" name="" sourceRef="S_SP" targetRef="S_G3" />
+    <bpmn:sequenceFlow id="Flow_S_G3_S_T6" name="ні" sourceRef="S_G3" targetRef="S_T6" />
+    <bpmn:sequenceFlow id="Flow_S_T6_S_End1" name="" sourceRef="S_T6" targetRef="S_End1" />
+    <bpmn:sequenceFlow id="Flow_S_G4_S_T10" name="так" sourceRef="S_G4" targetRef="S_T10" />
+    <bpmn:sequenceFlow id="Flow_S_G4_S_T11" name="ні" sourceRef="S_G4" targetRef="S_T11" />
+    <bpmn:sequenceFlow id="Flow_S_T10_S_End2" name="" sourceRef="S_T10" targetRef="S_End2" />
+    <bpmn:sequenceFlow id="Flow_S_T11_S_G5" name="" sourceRef="S_T11" targetRef="S_G5" />
+    <bpmn:sequenceFlow id="Flow_S_G5_S_T12" name="ні" sourceRef="S_G5" targetRef="S_T12" />
+    <bpmn:sequenceFlow id="Flow_S_G5_S_T13" name="так" sourceRef="S_G5" targetRef="S_T13" />
+    <bpmn:sequenceFlow id="Flow_S_T12_S_End3" name="" sourceRef="S_T12" targetRef="S_End3" />
+    <bpmn:sequenceFlow id="Flow_S_T13_S_IE2" name="" sourceRef="S_T13" targetRef="S_IE2" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diag_01_registration" name="Реєстрація і вхід">
+    <bpmndi:BPMNPlane id="Plane_01_registration" bpmnElement="Collab_01_registration">
+      <bpmndi:BPMNShape id="P_V_di" bpmnElement="P_V" isHorizontal="true">
+        <dc:Bounds x="160" y="80" width="2520" height="270" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="V_S_di" bpmnElement="V_S">
+        <dc:Bounds x="212" y="207" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="203" y="247" width="54" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="V_T1_di" bpmnElement="V_T1">
+        <dc:Bounds x="295" y="185" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="V_DO_di" bpmnElement="V_DO">
+        <dc:Bounds x="452" y="110" width="36" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="494" y="121" width="90" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="V_T2_di" bpmnElement="V_T2">
+        <dc:Bounds x="465" y="185" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="V_G1_di" bpmnElement="V_G1">
+        <dc:Bounds x="635" y="200" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="615" y="128" width="110" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="V_E1_di" bpmnElement="V_E1">
+        <dc:Bounds x="862" y="132" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="825" y="94" width="110" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="V_End1_di" bpmnElement="V_End1">
+        <dc:Bounds x="962" y="132" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1004" y="136" width="90" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="V_E2_di" bpmnElement="V_E2">
+        <dc:Bounds x="1102" y="207" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1065" y="155" width="110" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="V_T3_di" bpmnElement="V_T3">
+        <dc:Bounds x="1180" y="185" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="V_T4_di" bpmnElement="V_T4">
+        <dc:Bounds x="1355" y="185" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="V_G2_di" bpmnElement="V_G2">
+        <dc:Bounds x="1525" y="200" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1495" y="128" width="110" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="V_E3_di" bpmnElement="V_E3">
+        <dc:Bounds x="1792" y="207" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1755" y="155" width="110" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="V_End2_di" bpmnElement="V_End2">
+        <dc:Bounds x="1892" y="207" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1855" y="247" width="110" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="V_E4_di" bpmnElement="V_E4">
+        <dc:Bounds x="1972" y="132" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1935" y="90" width="110" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="V_End3_di" bpmnElement="V_End3">
+        <dc:Bounds x="2072" y="132" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2114" y="136" width="90" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="V_E5_di" bpmnElement="V_E5">
+        <dc:Bounds x="2192" y="282" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2155" y="230" width="110" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="V_End4_di" bpmnElement="V_End4">
+        <dc:Bounds x="2292" y="282" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2255" y="322" width="110" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_V_S_V_T1_di" bpmnElement="Flow_V_S_V_T1">
+        <di:waypoint x="248" y="225" />
+        <di:waypoint x="295" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_V_T1_V_T2_di" bpmnElement="Flow_V_T1_V_T2">
+        <di:waypoint x="425" y="225" />
+        <di:waypoint x="465" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_V_T2_V_G1_di" bpmnElement="Flow_V_T2_V_G1">
+        <di:waypoint x="595" y="225" />
+        <di:waypoint x="635" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_V_G1_V_E1_di" bpmnElement="Flow_V_G1_V_E1">
+        <di:waypoint x="660" y="200" />
+        <di:waypoint x="660" y="150" />
+        <di:waypoint x="862" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_V_E1_V_End1_di" bpmnElement="Flow_V_E1_V_End1">
+        <di:waypoint x="898" y="150" />
+        <di:waypoint x="962" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_V_G1_V_E2_di" bpmnElement="Flow_V_G1_V_E2">
+        <di:waypoint x="685" y="225" />
+        <di:waypoint x="1102" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_V_E2_V_T3_di" bpmnElement="Flow_V_E2_V_T3">
+        <di:waypoint x="1138" y="225" />
+        <di:waypoint x="1180" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_V_T3_V_T4_di" bpmnElement="Flow_V_T3_V_T4">
+        <di:waypoint x="1310" y="225" />
+        <di:waypoint x="1355" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_V_T4_V_G2_di" bpmnElement="Flow_V_T4_V_G2">
+        <di:waypoint x="1485" y="225" />
+        <di:waypoint x="1525" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_V_G2_V_E3_di" bpmnElement="Flow_V_G2_V_E3">
+        <di:waypoint x="1575" y="225" />
+        <di:waypoint x="1792" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_V_E3_V_End2_di" bpmnElement="Flow_V_E3_V_End2">
+        <di:waypoint x="1828" y="225" />
+        <di:waypoint x="1892" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_V_G2_V_E4_di" bpmnElement="Flow_V_G2_V_E4">
+        <di:waypoint x="1550" y="200" />
+        <di:waypoint x="1550" y="150" />
+        <di:waypoint x="1972" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_V_E4_V_End3_di" bpmnElement="Flow_V_E4_V_End3">
+        <di:waypoint x="2008" y="150" />
+        <di:waypoint x="2072" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_V_G2_V_E5_di" bpmnElement="Flow_V_G2_V_E5">
+        <di:waypoint x="1550" y="250" />
+        <di:waypoint x="1550" y="300" />
+        <di:waypoint x="2192" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_V_E5_V_End4_di" bpmnElement="Flow_V_E5_V_End4">
+        <di:waypoint x="2228" y="300" />
+        <di:waypoint x="2292" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="P_S_di" bpmnElement="P_S" isHorizontal="true">
+        <dc:Bounds x="160" y="390" width="2520" height="490" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="L_S_di" bpmnElement="L_S" isHorizontal="true">
+        <dc:Bounds x="190" y="390" width="2490" height="490" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_S_di" bpmnElement="S_S">
+        <dc:Bounds x="512" y="482" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="475" y="522" width="110" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_DS1_di" bpmnElement="S_DS1">
+        <dc:Bounds x="505" y="635" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="475" y="689" width="110" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_T7_di" bpmnElement="S_T7">
+        <dc:Bounds x="915" y="480" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_T8_di" bpmnElement="S_T8">
+        <dc:Bounds x="1055" y="480" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_T9_di" bpmnElement="S_T9">
+        <dc:Bounds x="1475" y="480" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_T14_di" bpmnElement="S_T14">
+        <dc:Bounds x="2415" y="680" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_End4_di" bpmnElement="S_End4">
+        <dc:Bounds x="2592" y="702" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2555" y="742" width="110" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_SP_di" bpmnElement="S_SP" isExpanded="false">
+        <dc:Bounds x="595" y="460" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_G3_di" bpmnElement="S_G3" isMarkerVisible="true">
+        <dc:Bounds x="765" y="475" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="735" y="451" width="110" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_T6_di" bpmnElement="S_T6">
+        <dc:Bounds x="815" y="590" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_End1_di" bpmnElement="S_End1">
+        <dc:Bounds x="992" y="612" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="955" y="652" width="110" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_DO1_di" bpmnElement="S_DO1">
+        <dc:Bounds x="962" y="400" width="36" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1004" y="411" width="90" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_IE_di" bpmnElement="S_IE">
+        <dc:Bounds x="1402" y="482" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1355" y="522" width="110" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_DS2_di" bpmnElement="S_DS2">
+        <dc:Bounds x="1515" y="400" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1571" y="411" width="90" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_G4_di" bpmnElement="S_G4" isMarkerVisible="true">
+        <dc:Bounds x="1645" y="475" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1615" y="451" width="110" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_T10_di" bpmnElement="S_T10">
+        <dc:Bounds x="1745" y="460" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_End2_di" bpmnElement="S_End2">
+        <dc:Bounds x="1902" y="482" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1875" y="529" width="110" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_T11_di" bpmnElement="S_T11">
+        <dc:Bounds x="1605" y="590" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_DO2_di" bpmnElement="S_DO2">
+        <dc:Bounds x="1652" y="735" width="36" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1615" y="789" width="110" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_G5_di" bpmnElement="S_G5" isMarkerVisible="true">
+        <dc:Bounds x="1785" y="605" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1755" y="567" width="110" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_T12_di" bpmnElement="S_T12">
+        <dc:Bounds x="1925" y="590" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_End3_di" bpmnElement="S_End3">
+        <dc:Bounds x="2112" y="612" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2075" y="652" width="110" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_T13_di" bpmnElement="S_T13">
+        <dc:Bounds x="2145" y="720" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_IE2_di" bpmnElement="S_IE2">
+        <dc:Bounds x="2322" y="742" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2285" y="789" width="110" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A2_di" bpmnElement="A2">
+        <dc:Bounds x="590" y="720" width="240" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A3_di" bpmnElement="A3">
+        <dc:Bounds x="2390" y="810" width="260" height="55" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_S_S_S_SP_di" bpmnElement="Flow_S_S_S_SP">
+        <di:waypoint x="548" y="500" />
+        <di:waypoint x="595" y="500" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_S_SP_S_G3_di" bpmnElement="Flow_S_SP_S_G3">
+        <di:waypoint x="725" y="500" />
+        <di:waypoint x="765" y="500" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_S_G3_S_T6_di" bpmnElement="Flow_S_G3_S_T6">
+        <di:waypoint x="790" y="525" />
+        <di:waypoint x="790" y="630" />
+        <di:waypoint x="815" y="630" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="796" y="578" width="40" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_S_T6_S_End1_di" bpmnElement="Flow_S_T6_S_End1">
+        <di:waypoint x="945" y="630" />
+        <di:waypoint x="992" y="630" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_S_G3_S_T7_di" bpmnElement="Flow_S_G3_S_T7">
+        <di:waypoint x="815" y="500" />
+        <di:waypoint x="865" y="500" />
+        <di:waypoint x="865" y="520" />
+        <di:waypoint x="915" y="520" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="860" y="500" width="40" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_S_T7_S_T8_di" bpmnElement="Flow_S_T7_S_T8">
+        <di:waypoint x="980" y="480" />
+        <di:waypoint x="980" y="440" />
+        <di:waypoint x="1120" y="440" />
+        <di:waypoint x="1120" y="480" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_S_T8_S_IE_di" bpmnElement="Flow_S_T8_S_IE">
+        <di:waypoint x="1185" y="520" />
+        <di:waypoint x="1294" y="520" />
+        <di:waypoint x="1294" y="500" />
+        <di:waypoint x="1402" y="500" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_S_IE_S_T9_di" bpmnElement="Flow_S_IE_S_T9">
+        <di:waypoint x="1438" y="500" />
+        <di:waypoint x="1457" y="500" />
+        <di:waypoint x="1457" y="520" />
+        <di:waypoint x="1475" y="520" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_S_T9_S_G4_di" bpmnElement="Flow_S_T9_S_G4">
+        <di:waypoint x="1605" y="520" />
+        <di:waypoint x="1625" y="520" />
+        <di:waypoint x="1625" y="500" />
+        <di:waypoint x="1645" y="500" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_S_G4_S_T10_di" bpmnElement="Flow_S_G4_S_T10">
+        <di:waypoint x="1695" y="500" />
+        <di:waypoint x="1745" y="500" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1701" y="480" width="40" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_S_T10_S_End2_di" bpmnElement="Flow_S_T10_S_End2">
+        <di:waypoint x="1875" y="500" />
+        <di:waypoint x="1902" y="500" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_S_G4_S_T11_di" bpmnElement="Flow_S_G4_S_T11">
+        <di:waypoint x="1670" y="525" />
+        <di:waypoint x="1670" y="590" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1676" y="558" width="40" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_S_T11_S_G5_di" bpmnElement="Flow_S_T11_S_G5">
+        <di:waypoint x="1735" y="630" />
+        <di:waypoint x="1785" y="630" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_S_G5_S_T12_di" bpmnElement="Flow_S_G5_S_T12">
+        <di:waypoint x="1835" y="630" />
+        <di:waypoint x="1925" y="630" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1841" y="610" width="40" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_S_T12_S_End3_di" bpmnElement="Flow_S_T12_S_End3">
+        <di:waypoint x="2055" y="630" />
+        <di:waypoint x="2112" y="630" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_S_G5_S_T13_di" bpmnElement="Flow_S_G5_S_T13">
+        <di:waypoint x="1810" y="655" />
+        <di:waypoint x="1810" y="760" />
+        <di:waypoint x="2145" y="760" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1816" y="708" width="40" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_S_T13_S_IE2_di" bpmnElement="Flow_S_T13_S_IE2">
+        <di:waypoint x="2275" y="760" />
+        <di:waypoint x="2322" y="760" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_S_IE2_S_T14_di" bpmnElement="Flow_S_IE2_S_T14">
+        <di:waypoint x="2358" y="760" />
+        <di:waypoint x="2387" y="760" />
+        <di:waypoint x="2387" y="720" />
+        <di:waypoint x="2415" y="720" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_S_T14_S_End4_di" bpmnElement="Flow_S_T14_S_End4">
+        <di:waypoint x="2545" y="720" />
+        <di:waypoint x="2592" y="720" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="As_A2_di" bpmnElement="As_A2">
+        <di:waypoint x="660" y="540" />
+        <di:waypoint x="710" y="720" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="As_A3_di" bpmnElement="As_A3">
+        <di:waypoint x="2360" y="770" />
+        <di:waypoint x="2520" y="810" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="As_A1_di" bpmnElement="As_A1">
+        <di:waypoint x="360" y="185" />
+        <di:waypoint x="295" y="147" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DA_V_T1_V_DO_di" bpmnElement="DA_V_T1_V_DO">
+        <di:waypoint x="360" y="185" />
+        <di:waypoint x="450" y="160" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DA_S_SP_S_DS1_di" bpmnElement="DA_S_SP_S_DS1">
+        <di:waypoint x="530" y="635" />
+        <di:waypoint x="660" y="540" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DA_S_T7_S_DO1_di" bpmnElement="DA_S_T7_S_DO1">
+        <di:waypoint x="980" y="480" />
+        <di:waypoint x="980" y="450" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DA_S_T9_S_DS2_di" bpmnElement="DA_S_T9_S_DS2">
+        <di:waypoint x="1540" y="450" />
+        <di:waypoint x="1540" y="480" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DA_S_T11_S_DO2_di" bpmnElement="DA_S_T11_S_DO2">
+        <di:waypoint x="1670" y="670" />
+        <di:waypoint x="1670" y="735" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Msg_V_T2_S_S_di" bpmnElement="Msg_V_T2_S_S">
+        <di:waypoint x="530" y="265" />
+        <di:waypoint x="530" y="482" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="535" y="356" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Msg_S_T6_V_E1_di" bpmnElement="Msg_S_T6_V_E1">
+        <di:waypoint x="880" y="590" />
+        <di:waypoint x="880" y="168" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="885" y="356" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Msg_S_T8_V_E2_di" bpmnElement="Msg_S_T8_V_E2">
+        <di:waypoint x="1120" y="480" />
+        <di:waypoint x="1120" y="243" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1125" y="356" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Msg_V_T4_S_IE_di" bpmnElement="Msg_V_T4_S_IE">
+        <di:waypoint x="1420" y="265" />
+        <di:waypoint x="1420" y="482" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1425" y="356" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Msg_S_T10_V_E3_di" bpmnElement="Msg_S_T10_V_E3">
+        <di:waypoint x="1810" y="460" />
+        <di:waypoint x="1810" y="243" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1815" y="356" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Msg_S_T12_V_E4_di" bpmnElement="Msg_S_T12_V_E4">
+        <di:waypoint x="1990" y="590" />
+        <di:waypoint x="1990" y="168" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1995" y="356" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Msg_S_T13_V_E5_di" bpmnElement="Msg_S_T13_V_E5">
+        <di:waypoint x="2210" y="720" />
+        <di:waypoint x="2210" y="318" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2215" y="356" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="A1_di" bpmnElement="A1">
+        <dc:Bounds x="200" y="90" width="162.60662729658793" height="57" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram>
+    <bpmndi:BPMNPlane bpmnElement="S_SP" />
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
