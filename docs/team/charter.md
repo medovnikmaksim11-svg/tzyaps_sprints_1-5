@@ -8,7 +8,7 @@
 
 | № | ПІБ | GitHub-логін | Контакт | Сильні сторони |
 |---|---|---|---|---|
-| 1 | Медовник Максим Андрійовий | [medovnikmaksim11-svg] | [medovnyk.maksym_fb46@edu.kpi.ua] | - |
+| 1 | Медовник Максим Андрійович | [medovnikmaksim11-svg] | [medovnyk.maksym_fb46@edu.kpi.ua] | - |
 
 ## 1.2. Графік ротації ролей
 
