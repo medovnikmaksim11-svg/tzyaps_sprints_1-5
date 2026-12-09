@@ -4,10 +4,10 @@
 
 | Файл | Зміст |
 |---|---|
-| [`requirements-defects.xlsx`](https://docs.google.com/spreadsheets/d/1NcSmb48R2BQb93GW8uCToY716CCy0dCYm0OOtUa0R1Q/edit?usp=sharing) | Аркуші «Реєстр» (27 дефектів SRS 1.0), «Зведення» (за критеріями), «Розподіл розділів», «Спірні» |
-| `SRS-1.1.md` | Виправлена специфікація з журналом змін і питаннями до замовника |
-| `test-plan.md` | План тестування: 7 рівнів, 24 типи (22 застосовні, 2 — з обґрунтуванням незастосовності) |
-| [`task-board.xlsx`](https://docs.google.com/spreadsheets/d/1K5nicamWNdjV5JYd-jYMsnRf6cyKvEZtJ4uFh-2-JQ8/edit?usp=sharing) | Таблиця розподілу задач і журнал standup |
-| `retro-sprint2.md` | Протокол ретроспективи Start / Stop / Continue |
+| [`requirements-defects`](https://docs.google.com/spreadsheets/d/1NcSmb48R2BQb93GW8uCToY716CCy0dCYm0OOtUa0R1Q/edit?usp=sharing) | Аркуші «Реєстр» (27 дефектів SRS 1.0), «Зведення» (за критеріями), «Розподіл розділів», «Спірні» |
+| `SRS-1.1` | Виправлена специфікація з журналом змін і питаннями до замовника |
+| `test-plan` | План тестування: 7 рівнів, 24 типи (22 застосовні, 2 — з обґрунтуванням незастосовності) |
+| [`task-board`](https://docs.google.com/spreadsheets/d/1K5nicamWNdjV5JYd-jYMsnRf6cyKvEZtJ4uFh-2-JQ8/edit?usp=sharing) | Таблиця розподілу задач і журнал standup |
+| `retro-sprint2` | Протокол ретроспективи Start / Stop / Continue |
 
 Дефекти за критеріями: однозначність — 4, повнота — 6, несуперечливість — 5, простежуваність — 4, здійсненність — 4, тестопридатність — 4.
