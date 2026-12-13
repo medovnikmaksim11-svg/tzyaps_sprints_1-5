@@ -1,15 +1,15 @@
 {
-  "id": "d3e2b99b-9f39-4733-ab92-ae819ff9c0da",
+  "id": "a209d088-ead6-4cbb-9e27-13595cd6f00c",
   "version": "2.0",
   "name": "autorate",
   "url": "https://buggy.justtestit.org",
   "tests": [
     {
-      "id": "7e055654-b512-4c7e-a6bf-910826f97d66",
+      "id": "e13114c4-3f6f-4522-a8dd-d645174b57f4",
       "name": "TC-011 Wrong password shows message",
       "commands": [
         {
-          "id": "49617ab6-095c-4d93-88b5-69fab674a841",
+          "id": "30a91149-0912-4cce-abb4-296f42b4aba6",
           "comment": "TC-011 (F-40, GUI-30)",
           "command": "open",
           "target": "/",
@@ -17,7 +17,7 @@
           "value": ""
         },
         {
-          "id": "361f5229-55de-4ce5-a308-2298b0b3ae65",
+          "id": "7575860d-39ec-4ff6-8038-ca6999192399",
           "comment": "",
           "command": "setWindowSize",
           "target": "1366x900",
@@ -25,7 +25,7 @@
           "value": ""
         },
         {
-          "id": "3b51be85-e320-4cf1-943a-e3b63b54622d",
+          "id": "14802b97-52e7-41c7-a5ec-5157a387e8d4",
           "comment": "",
           "command": "waitForElementVisible",
           "target": "name=login",
@@ -33,23 +33,23 @@
           "value": "15000"
         },
         {
-          "id": "5e99212f-ea03-40af-949d-552b754ccf15",
-          "comment": "",
-          "command": "type",
-          "target": "name=login",
+          "id": "c1572160-b532-48f3-b8ef-ac2f8c3bc994",
+          "comment": "type замінено на executeScript: команда type у Selenium IDE 3.17 не працює в сучасному Firefox (initKeyEvent is not a function)",
+          "command": "executeScript",
+          "target": "var e=document.querySelector(\"input[name='login']\"); e.focus(); e.value='mma-main'; e.dispatchEvent(new Event('input',{bubbles:true})); e.dispatchEvent(new Event('change',{bubbles:true}));",
           "targets": [],
-          "value": "mma-main"
+          "value": ""
         },
         {
-          "id": "48ca8079-0747-4c8f-a077-9dfea960539a",
+          "id": "48743539-ca8a-467f-9603-d49d01bdefc3",
           "comment": "",
-          "command": "type",
-          "target": "name=password",
+          "command": "executeScript",
+          "target": "var e=document.querySelector(\"input[name='password']\"); e.focus(); e.value='Wrong-pass1'; e.dispatchEvent(new Event('input',{bubbles:true})); e.dispatchEvent(new Event('change',{bubbles:true}));",
           "targets": [],
-          "value": "Wrong-pass1"
+          "value": ""
         },
         {
-          "id": "93b0608f-1baa-45bb-85b9-31820f41d4ac",
+          "id": "a22f8b68-6441-4a95-91a2-8fd1ace87a04",
           "comment": "",
           "command": "click",
           "target": "xpath=//button[normalize-space()='Login']",
@@ -57,7 +57,7 @@
           "value": ""
         },
         {
-          "id": "dbac5b48-d91a-4b05-b976-9287f1552bac",
+          "id": "0cf346d2-a786-4644-8d5f-c5f59710ad6f",
           "comment": "",
           "command": "waitForElementVisible",
           "target": "xpath=//*[normalize-space()='Invalid username/password']",
@@ -65,7 +65,7 @@
           "value": "15000"
         },
         {
-          "id": "f9615b97-d506-478f-b07b-f9b6b84bf3fd",
+          "id": "514bbcf5-c6b9-4dd5-b6fd-db1de6b62648",
           "comment": "",
           "command": "assertText",
           "target": "xpath=//*[normalize-space()='Invalid username/password']",
@@ -73,7 +73,7 @@
           "value": "Invalid username/password"
         },
         {
-          "id": "1f7148d0-108e-45ba-9de3-1158f538f83a",
+          "id": "749f8c36-6073-4c0d-af7d-95b5e075475c",
           "comment": "",
           "command": "verifyElementNotPresent",
           "target": "linkText=Logout",
@@ -83,11 +83,11 @@
       ]
     },
     {
-      "id": "8a701994-131a-4712-b816-12c50bd59ade",
+      "id": "9f8be75b-b068-45ed-ae0c-9140f475cf0f",
       "name": "TC-008 Register disabled while passwords differ",
       "commands": [
         {
-          "id": "0091a912-0b93-4a4f-9df8-c0f979bd29d5",
+          "id": "2282bb9b-c9db-4afb-946e-446b4e75799c",
           "comment": "TC-008 (GUI-20)",
           "command": "open",
           "target": "/register",
@@ -95,7 +95,7 @@
           "value": ""
         },
         {
-          "id": "6be0f3b1-9edb-4f25-be42-6e273d7a8aaa",
+          "id": "4e0ceaff-259b-4c51-8232-09dcc6f6746f",
           "comment": "",
           "command": "setWindowSize",
           "target": "1366x900",
@@ -103,7 +103,7 @@
           "value": ""
         },
         {
-          "id": "9b25f324-4fec-4f92-9710-be93ddc12512",
+          "id": "0f0928cf-4077-4193-9709-ba2365f0ef18",
           "comment": "",
           "command": "waitForElementVisible",
           "target": "id=username",
@@ -111,47 +111,47 @@
           "value": "15000"
         },
         {
-          "id": "add61e7e-9416-4a8a-ad05-56d9a283e989",
-          "comment": "",
-          "command": "type",
-          "target": "id=username",
+          "id": "d07ae67a-e8e4-426a-9007-65ffa597b80e",
+          "comment": "type замінено на executeScript: команда type у Selenium IDE 3.17 не працює в сучасному Firefox (initKeyEvent is not a function)",
+          "command": "executeScript",
+          "target": "var e=document.querySelector(\"#username\"); e.focus(); e.value='mma-ide-check'; e.dispatchEvent(new Event('input',{bubbles:true})); e.dispatchEvent(new Event('change',{bubbles:true}));",
           "targets": [],
-          "value": "mma-ide-check"
+          "value": ""
         },
         {
-          "id": "c45fd822-efbc-4624-bd85-8a0f7c7aca54",
+          "id": "ed3e1bc2-c8b5-4d1a-bc08-65d47a39ac9b",
           "comment": "",
-          "command": "type",
-          "target": "id=firstName",
+          "command": "executeScript",
+          "target": "var e=document.querySelector(\"#firstName\"); e.focus(); e.value='Test'; e.dispatchEvent(new Event('input',{bubbles:true})); e.dispatchEvent(new Event('change',{bubbles:true}));",
           "targets": [],
-          "value": "Test"
+          "value": ""
         },
         {
-          "id": "a8bebaf4-afc2-4a12-aa00-fc9975786f27",
+          "id": "7b03802d-a4f3-4cc5-8100-aceb495554cf",
           "comment": "",
-          "command": "type",
-          "target": "id=lastName",
+          "command": "executeScript",
+          "target": "var e=document.querySelector(\"#lastName\"); e.focus(); e.value='Ide'; e.dispatchEvent(new Event('input',{bubbles:true})); e.dispatchEvent(new Event('change',{bubbles:true}));",
           "targets": [],
-          "value": "Ide"
+          "value": ""
         },
         {
-          "id": "c6ff66c7-4971-4a64-b06d-156962a33103",
+          "id": "42d81cbb-cdd5-4adb-a32d-a87d9b93d121",
           "comment": "",
-          "command": "type",
-          "target": "id=password",
+          "command": "executeScript",
+          "target": "var e=document.querySelector(\"#password\"); e.focus(); e.value='Test_122'; e.dispatchEvent(new Event('input',{bubbles:true})); e.dispatchEvent(new Event('change',{bubbles:true}));",
           "targets": [],
-          "value": "Test_122"
+          "value": ""
         },
         {
-          "id": "bda47f10-4c90-49af-9927-06ea89b76e8b",
+          "id": "11f25acc-d0f0-4cc5-b0c3-dd42650ab03d",
           "comment": "",
-          "command": "type",
-          "target": "id=confirmPassword",
+          "command": "executeScript",
+          "target": "var e=document.querySelector(\"#confirmPassword\"); e.focus(); e.value='Test_123'; e.dispatchEvent(new Event('input',{bubbles:true})); e.dispatchEvent(new Event('change',{bubbles:true}));",
           "targets": [],
-          "value": "Test_123"
+          "value": ""
         },
         {
-          "id": "edc23d57-2034-409a-bdf6-6f08abdc8742",
+          "id": "babe46f0-b0b8-4c21-ba97-bed0e76bf16d",
           "comment": "",
           "command": "waitForElementVisible",
           "target": "xpath=//*[normalize-space()='Passwords do not match']",
@@ -159,7 +159,7 @@
           "value": "15000"
         },
         {
-          "id": "20175703-8a61-4cc4-8b74-8b62a107b6f3",
+          "id": "93e14282-e1c5-4bb7-b49f-919f69ff0ac3",
           "comment": "",
           "command": "verifyElementPresent",
           "target": "xpath=//button[normalize-space()='Register' and @disabled]",
@@ -171,14 +171,14 @@
   ],
   "suites": [
     {
-      "id": "9c6bdaab-dff6-48c3-81dc-a93969884aa5",
+      "id": "f7a3c526-58c8-442e-b57d-072e5d7433dd",
       "name": "Sprint 4",
       "persistSession": false,
       "parallel": false,
       "timeout": 300,
       "tests": [
-        "7e055654-b512-4c7e-a6bf-910826f97d66",
-        "8a701994-131a-4712-b816-12c50bd59ade"
+        "e13114c4-3f6f-4522-a8dd-d645174b57f4",
+        "9f8be75b-b068-45ed-ae0c-9140f475cf0f"
       ]
     }
   ],
