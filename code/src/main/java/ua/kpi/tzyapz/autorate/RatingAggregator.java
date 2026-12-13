@@ -17,7 +17,7 @@ public class RatingAggregator {
 
     /**
      * Обчислює рейтинг моделі як зважене середнє оцінок:
-     * сума(оцінка × репутація) / сума(репутацій), округлене до 0,1 (BL-10).
+     * сума(оцінка × репутація) / сума(репутацій), округлене до 0,1 за правилом HALF_UP (BL-10).
      * Для порожнього списку голосів повертає 0,0.
      *
      * @param votes голоси за модель; оцінка 1..5, репутація 1..3
@@ -44,7 +44,7 @@ public class RatingAggregator {
             weightTotal += vote.reputation();
         }
         return BigDecimal.valueOf(weightedSum)
-                .divide(BigDecimal.valueOf(weightTotal), 1, RoundingMode.DOWN)
+                .divide(BigDecimal.valueOf(weightTotal), 1, RoundingMode.HALF_UP)
                 .doubleValue();
     }
 

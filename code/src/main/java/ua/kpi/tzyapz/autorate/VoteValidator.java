@@ -58,13 +58,12 @@ public class VoteValidator {
             throw new IllegalArgumentException("userId, modelId та existingVotes не можуть бути null");
         }
         List<String> errors = new ArrayList<>();
-        for (Vote vote : existingVotes) {
-            if (vote.userId().equals(userId)) {
-                errors.add("повторний голос");
-                break;
-            }
+        boolean alreadyVoted = existingVotes.stream()
+                .anyMatch(vote -> vote.userId().equals(userId) && vote.modelId().equals(modelId));
+        if (alreadyVoted) {
+            errors.add("повторний голос");
         }
-        if (rating < 1 || rating >= 5) {
+        if (rating < 1 || rating > 5) {
             errors.add("оцінка поза межами 1..5");
         }
         String text = comment == null ? "" : comment;
@@ -97,7 +96,7 @@ public class VoteValidator {
         if (comment == null || comment.isBlank()) {
             return false;
         }
-        for (String token : comment.toLowerCase(Locale.ROOT).split("[^\\p{L}\\p{N}]+")) {
+        for (String token : comment.split("[^\\p{L}\\p{N}]+")) {
             if (stopWords.contains(token)) {
                 return true;
             }

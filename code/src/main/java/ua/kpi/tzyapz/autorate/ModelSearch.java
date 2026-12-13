@@ -48,7 +48,7 @@ public class ModelSearch {
             throw new IllegalArgumentException("models не може бути null");
         }
         return models.stream()
-                .sorted(Comparator.comparingDouble(CarModel::rating)
+                .sorted(Comparator.comparingDouble(CarModel::rating).reversed()
                         .thenComparing(CarModel::fullName, String.CASE_INSENSITIVE_ORDER))
                 .collect(Collectors.toList());
     }
