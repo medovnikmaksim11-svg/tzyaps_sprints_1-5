@@ -1,7 +1,7 @@
-name: Звіт про дефект
-about: Дефект demo-застосунку «АвтоРейт» (Buggy Cars Rating)
-title: "BUG-0__: "
-labels: ["status:new", "sprint:3"]
+name: Звіт про дефект  
+about: Дефект demo-застосунку «АвтоРейт» (Buggy Cars Rating)  
+title: "BUG-0__: "  
+labels: ["status:new", "sprint:3"]  
 ---
 
 **Severity:** Blocker | Critical | Major | Normal | Minor | Trivial     **Priority:** P1 | P2 | P3
