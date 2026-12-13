@@ -4,14 +4,14 @@
 
 | № | Задача | Роль | Оцінка, год | Факт, год | Статус | Артефакт |
 |---|---|---|---|---|---|---|
-| 1 | Інфраструктура: модуль v1 як робочий проєкт `code/`, pom.xml, .gitignore; перевірка `mvn -v` (JDK 17) | ІТ | 1 | | в роботі | `code/` |
+| 1 | Інфраструктура: модуль v1 як робочий проєкт `code/`, pom.xml, .gitignore; перевірка `mvn -v` (JDK 17) | ІТ | 1 | 1 | готово | `code/` |
 | 2 | Матриця покриття BL → правило → тести з граничними значеннями | ТА | 1 | 1 | готово | `coverage-matrix.md` |
 | 3 | Юніт-тести RatingAggregator (BL-10, BL-20) | ТА | 2 | 2 | готово | `RatingAggregatorTest.java` |
 | 4 | Юніт-тести VoteValidator (BL-30, 40, 50, 80) | ТА | 2 | 2 | готово | `VoteValidatorTest.java` |
 | 5 | Юніт-тести ModelSearch (BL-60, BL-70) | ТА | 1,5 | 1,5 | готово | `ModelSearchTest.java` |
 | 6 | Звірення червоних тестів із BL, звіти про 6 дефектів модуля | ІТ | 1,5 | 1,5 | готово | `bug-reports-module.md`, Issues |
-| 7 | Selenium IDE: 2 сценарії, експорт у Java | ІТ | 1 | | в роботі | `code/selenium-ide/` |
-| 8 | WebDriver-тести (5 сценаріїв), доведення до стабільного проходження | ІТ | 3 | | в роботі | `code/src/test/.../ui/` |
+| 7 | Selenium IDE: 2 сценарії, експорт у Java | ІТ | 1 | 1 | готово | `code/selenium-ide/` |
+| 8 | WebDriver-тести (5 сценаріїв), доведення до стабільного проходження | ІТ | 3 | 3 | готово | `code/src/test/.../ui/` |
 | 9 | Code review усіх тест-класів за чек-листом 5.3 | СМ | 1 | 1 | готово | `coverage-matrix.md`, розділ «Code review» |
-| 10 | Протокол запуску Surefire, README | КТ | 1 | | в роботі | `surefire-summary.md`, `code/README.md` |
+| 10 | Протокол запуску Surefire, README | КТ | 1 | 1 | готово | `surefire-summary.md`, `code/README.md` |
 | 11 | Демо (`mvn clean test` у чистій копії, UI-тест з `-Dheaded=true`), бліц, ретро | КТ, СМ | 1 | | заплановано | `retro.md` |
