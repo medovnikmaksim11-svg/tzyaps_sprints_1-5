@@ -1,0 +1,189 @@
+{
+  "id": "d3e2b99b-9f39-4733-ab92-ae819ff9c0da",
+  "version": "2.0",
+  "name": "autorate",
+  "url": "https://buggy.justtestit.org",
+  "tests": [
+    {
+      "id": "7e055654-b512-4c7e-a6bf-910826f97d66",
+      "name": "TC-011 Wrong password shows message",
+      "commands": [
+        {
+          "id": "49617ab6-095c-4d93-88b5-69fab674a841",
+          "comment": "TC-011 (F-40, GUI-30)",
+          "command": "open",
+          "target": "/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "361f5229-55de-4ce5-a308-2298b0b3ae65",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1366x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3b51be85-e320-4cf1-943a-e3b63b54622d",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "name=login",
+          "targets": [],
+          "value": "15000"
+        },
+        {
+          "id": "5e99212f-ea03-40af-949d-552b754ccf15",
+          "comment": "",
+          "command": "type",
+          "target": "name=login",
+          "targets": [],
+          "value": "mma-main"
+        },
+        {
+          "id": "48ca8079-0747-4c8f-a077-9dfea960539a",
+          "comment": "",
+          "command": "type",
+          "target": "name=password",
+          "targets": [],
+          "value": "Wrong-pass1"
+        },
+        {
+          "id": "93b0608f-1baa-45bb-85b9-31820f41d4ac",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[normalize-space()='Login']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "dbac5b48-d91a-4b05-b976-9287f1552bac",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "xpath=//*[normalize-space()='Invalid username/password']",
+          "targets": [],
+          "value": "15000"
+        },
+        {
+          "id": "f9615b97-d506-478f-b07b-f9b6b84bf3fd",
+          "comment": "",
+          "command": "assertText",
+          "target": "xpath=//*[normalize-space()='Invalid username/password']",
+          "targets": [],
+          "value": "Invalid username/password"
+        },
+        {
+          "id": "1f7148d0-108e-45ba-9de3-1158f538f83a",
+          "comment": "",
+          "command": "verifyElementNotPresent",
+          "target": "linkText=Logout",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "8a701994-131a-4712-b816-12c50bd59ade",
+      "name": "TC-008 Register disabled while passwords differ",
+      "commands": [
+        {
+          "id": "0091a912-0b93-4a4f-9df8-c0f979bd29d5",
+          "comment": "TC-008 (GUI-20)",
+          "command": "open",
+          "target": "/register",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6be0f3b1-9edb-4f25-be42-6e273d7a8aaa",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1366x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "9b25f324-4fec-4f92-9710-be93ddc12512",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=username",
+          "targets": [],
+          "value": "15000"
+        },
+        {
+          "id": "add61e7e-9416-4a8a-ad05-56d9a283e989",
+          "comment": "",
+          "command": "type",
+          "target": "id=username",
+          "targets": [],
+          "value": "mma-ide-check"
+        },
+        {
+          "id": "c45fd822-efbc-4624-bd85-8a0f7c7aca54",
+          "comment": "",
+          "command": "type",
+          "target": "id=firstName",
+          "targets": [],
+          "value": "Test"
+        },
+        {
+          "id": "a8bebaf4-afc2-4a12-aa00-fc9975786f27",
+          "comment": "",
+          "command": "type",
+          "target": "id=lastName",
+          "targets": [],
+          "value": "Ide"
+        },
+        {
+          "id": "c6ff66c7-4971-4a64-b06d-156962a33103",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [],
+          "value": "Test_122"
+        },
+        {
+          "id": "bda47f10-4c90-49af-9927-06ea89b76e8b",
+          "comment": "",
+          "command": "type",
+          "target": "id=confirmPassword",
+          "targets": [],
+          "value": "Test_123"
+        },
+        {
+          "id": "edc23d57-2034-409a-bdf6-6f08abdc8742",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "xpath=//*[normalize-space()='Passwords do not match']",
+          "targets": [],
+          "value": "15000"
+        },
+        {
+          "id": "20175703-8a61-4cc4-8b74-8b62a107b6f3",
+          "comment": "",
+          "command": "verifyElementPresent",
+          "target": "xpath=//button[normalize-space()='Register' and @disabled]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "9c6bdaab-dff6-48c3-81dc-a93969884aa5",
+      "name": "Sprint 4",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 300,
+      "tests": [
+        "7e055654-b512-4c7e-a6bf-910826f97d66",
+        "8a701994-131a-4712-b816-12c50bd59ade"
+      ]
+    }
+  ],
+  "urls": [
+    "https://buggy.justtestit.org/"
+  ],
+  "plugins": []
+}
