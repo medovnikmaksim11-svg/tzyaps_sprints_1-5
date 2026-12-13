@@ -14,4 +14,4 @@
 | 8 | WebDriver-тести (5 сценаріїв), доведення до стабільного проходження | ІТ | 3 | 3 | готово | `code/src/test/.../ui/` |
 | 9 | Code review усіх тест-класів за чек-листом 5.3 | СМ | 1 | 1 | готово | `coverage-matrix.md`, розділ «Code review» |
 | 10 | Протокол запуску Surefire, README | КТ | 1 | 1 | готово | `surefire-summary.md`, `code/README.md` |
-| 11 | Демо (`mvn clean test` у чистій копії, UI-тест з `-Dheaded=true`), бліц, ретро | КТ, СМ | 1 | | заплановано | `retro.md` |
+| 11 | Демо (`mvn clean test` у чистій копії, UI-тест з `-Dheaded=true`), ретро | КТ, СМ | 1 | 1 | готово | `retro.md` |
