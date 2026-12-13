@@ -17,3 +17,5 @@
 ## Selenium IDE
 
 Файл `code/selenium-ide/autorate.side` — 2 сценарії (набір «Sprint 4»): TC-011 і TC-008, з командами `waitForElementVisible`, `assertText`, `verifyElementNotPresent`, `verifyElementPresent`. Експорт у Java JUnit — `code/selenium-ide/export/`; адаптовані до JUnit 5 версії тих самих сценаріїв — `LoginTest#wrongPasswordShowsMessage` і `RegistrationTest#registerDisabledWhilePasswordsDiffer`.
+
+Примітка: Selenium IDE для Chrome більше не встановлюється (Chrome Web Store, відмова від Manifest V2), тому використано розширення Selenium IDE 3.17 для Firefox. Команда `type` у ньому падає в сучасному Firefox з помилкою `n.createEvent(...).initKeyEvent is not a function`; введення тексту замінено командою `executeScript`, яка задає значення поля і генерує подію `input` (без неї Angular не бачить зміни).
