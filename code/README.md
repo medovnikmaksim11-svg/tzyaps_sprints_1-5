@@ -1,6 +1,6 @@
 # Автотести «АвтоРейт»: JUnit 5 + Selenium WebDriver (спринт 4)
 
-Maven-проєкт: модуль бізнес-логіки `autorate-module` v1 (`src/main/java`) + юніт-тести модуля + UI-тести demo-застосунку https://buggy.justtestit.org.
+Maven-проєкт: модуль бізнес-логіки `autorate-module` (`src/main/java`, зараз версія 2.0.0; у спринті 4 — 1.0.0) + юніт-тести модуля + UI-тести demo-застосунку https://buggy.justtestit.org.
 Автор усіх тестів: Медовник Максим Андрійович.
 
 ## 1. Вимоги до робочого місця
@@ -35,9 +35,9 @@ mvn test -Dgroups=ui -DexcludedGroups=none -Dtest=LoginTest -Dheaded=true
 mvn test -Dgroups=ui -DexcludedGroups=none -Dautorate.login=<логін> -Dautorate.password=<пароль>
 ```
 
-**Очікуваний результат на модулі v1:** 9 «червоних» запусків юніт-тестів у 6 тест-методах — це закладені дефекти модуля, кожен зареєстровано в GitHub Issues (BUG-011…BUG-016, мітка `module`). Тому `mvn clean test` завершується `BUILD FAILURE` — так і має бути, доки модуль не виправлено. UI-тести мають проходити повністю.
+**Очікуваний результат на модулі v2 (поточний стан):** `Tests run: 52, Failures: 5` — 5 червоних запусків у 3 тест-методах, кожен відповідає відкритому дефекту: BUG-012 і BUG-015 (Reopened), BUG-017 (регресія v2). Тому `mvn clean test` завершується `BUILD FAILURE` — так і має бути, доки модуль не виправлено. На модулі v1 (спринт 4) було `52 / 9` — дефекти BUG-011…BUG-016. UI-тести мають проходити повністю (5/5).
 
-Звіти Surefire: `target/surefire-reports/` (`*.txt` — підсумок по класу, `TEST-*.xml` — повний перелік). Підсумок запуску — `../docs/sprint4/surefire-summary.md`.
+Звіти Surefire: `target/surefire-reports/` (`*.txt` — підсумок по класу, `TEST-*.xml` — повний перелік). Підсумки запусків: v1 — `../docs/sprint4/surefire-summary.md`, `../docs/sprint5/surefire-v1/`; v2 — `../docs/sprint5/surefire-v2/`.
 
 ## 3. Структура
 
@@ -48,7 +48,7 @@ code/
 │   ├── autorate.side               # проєкт Selenium IDE (TC-011, TC-008)
 │   └── export/                     # Java-експорт із Selenium IDE (довідково, не збирається)
 └── src/
-    ├── main/java/ua/kpi/tzyapz/autorate/      # модуль v1: RatingAggregator, VoteValidator, ModelSearch, Vote, CarModel
+    ├── main/java/ua/kpi/tzyapz/autorate/      # модуль v2: RatingAggregator, VoteValidator, ModelSearch, Vote, CarModel
     └── test/java/ua/kpi/tzyapz/autorate/
         ├── RatingAggregatorTest.java          # BL-10, BL-20
         ├── VoteValidatorTest.java             # BL-30, BL-40, BL-50, BL-80
@@ -60,7 +60,7 @@ code/
             └── OverallRatingTest.java         # TC-014
 ```
 
-У спринті 5 вміст `src/main/java` замінюється на модуль v2, тести лишаються без змін.
+У спринті 5 вміст `src/main/java` замінено на модуль v2 без жодних змін у тестах — це і є регресійний прогін.
 
 ## 4. Типові проблеми
 
